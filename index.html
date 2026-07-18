@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>aijob-seo-audit — 送給你的 AI 的免費 SEO 健檢技能</title>
+<meta name="description" content="免費開源的 Claude Code Skill，讓你的 AI 幫你的網站做完整的 SEO/AEO/GEO 健檢與修復。">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --bg-card: #12172a;
+    --border: #232a42;
+    --text: #e8ecf5;
+    --text-dim: #8b93ab;
+    --accent: #5eead4;
+    --accent-dim: #134e4a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    line-height: 1.7;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: .5rem;
+    font-size: .78rem; font-weight: 600; letter-spacing: .04em;
+    color: var(--accent); background: var(--accent-dim);
+    padding: .35rem .9rem; border-radius: 100px; margin-bottom: 1.5rem;
+  }
+  h1 {
+    font-size: clamp(1.9rem, 5vw, 2.6rem);
+    line-height: 1.25; letter-spacing: -.02em; margin: 0 0 1rem;
+    font-weight: 700;
+  }
+  .lede { font-size: 1.08rem; color: var(--text-dim); margin: 0 0 2.5rem; max-width: 56ch; }
+  .lede strong { color: var(--text); }
+
+  .proof {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: .8rem; margin: 0 0 3rem;
+  }
+  .proof-item {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.1rem 1rem; text-align: center;
+  }
+  .proof-num { font-size: 1.5rem; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .proof-label { font-size: .74rem; color: var(--text-dim); margin-top: .25rem; }
+
+  h2 { font-size: 1.15rem; margin: 2.8rem 0 1rem; font-weight: 700; }
+  ul.checks { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: .6rem; }
+  ul.checks li {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px;
+    padding: .85rem 1rem; font-size: .92rem; display: flex; gap: .6rem; align-items: baseline;
+  }
+  ul.checks li::before { content: "✓"; color: var(--accent); font-weight: 700; flex-shrink: 0; }
+
+  .steps { counter-reset: step; padding: 0; margin: 0; list-style: none; }
+  .steps li {
+    counter-increment: step; position: relative; padding: 0 0 1.5rem 2.6rem; font-size: .95rem;
+  }
+  .steps li::before {
+    content: counter(step); position: absolute; left: 0; top: -.1rem;
+    width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--accent-dim);
+    color: var(--accent); font-weight: 700; font-size: .85rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+  pre {
+    background: #060810; border: 1px solid var(--border); border-radius: 10px;
+    padding: 1rem 1.1rem; overflow-x: auto; font-size: .84rem;
+    color: #a8f0e0; margin: .6rem 0 0;
+  }
+  code { font-family: "SF Mono", Menlo, Consolas, monospace; }
+
+  .cta-row { display: flex; gap: .8rem; flex-wrap: wrap; margin: 2.5rem 0; }
+  .btn {
+    display: inline-flex; align-items: center; gap: .5rem;
+    padding: .8rem 1.5rem; border-radius: 10px; font-weight: 600; font-size: .95rem;
+    text-decoration: none; transition: transform .15s;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: var(--accent); color: #06231f; }
+  .btn-secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
+
+  .footer {
+    margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--border);
+    font-size: .85rem; color: var(--text-dim);
+  }
+  .footer a { color: var(--accent); text-decoration: none; }
+  .footer a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="eyebrow">免費 · 開源 · MIT License</span>
+    <h1>送給你的 AI 的 SEO 健檢技能</h1>
+    <p class="lede">
+      一個 <strong>Claude Code Skill</strong>，讓你的 AI 幫你的網站做完整的白帽 SEO / AEO / GEO
+      健檢與修復——不是網路上抄來的檢查表，是在一個真實上線的網站上實測過、修過真錯誤之後蒸餾出來的方法論。
+    </p>
+
+    <div class="proof">
+      <div class="proof-item"><div class="proof-num">35</div><div class="proof-label">篇孤兒頁修復</div></div>
+      <div class="proof-item"><div class="proof-num">28</div><div class="proof-label">篇 Sitemap 缺漏補齊</div></div>
+      <div class="proof-item"><div class="proof-num">5</div><div class="proof-label">支可重複使用的稽核腳本</div></div>
+      <div class="proof-item"><div class="proof-num">MIT</div><div class="proof-label">完全開源免費</div></div>
+    </div>
+
+    <h2>它會幫你檢查什麼</h2>
+    <ul class="checks">
+      <li>技術基礎：robots.txt、llms.txt、安全性標頭、壞連結、內容陳舊檢查</li>
+      <li>結構化資料：抓出過期或誤用的 schema（例如很多人還在用、但 2023 年就被 Google 限制的 FAQPage）</li>
+      <li>內部連結健檢：全站掃描找出沒有其他頁面連過去的「孤兒頁」，自動生成修復建議</li>
+      <li>Sitemap 缺漏：找出建好但忘記登記的頁面</li>
+      <li>AEO/GEO 就緒度：讓內容更容易被 Google 精選摘要、ChatGPT、Perplexity 引用</li>
+      <li>網站速度：不只跑分數，還會告訴你這個分數現在到底有沒有影響你的 Google 排名</li>
+    </ul>
+
+    <h2>怎麼用</h2>
+    <ol class="steps">
+      <li>
+        先確定你有裝 <a href="https://claude.com/claude-code" style="color:var(--accent)">Claude Code</a>
+      </li>
+      <li>
+        把這個技能包裝進去：
+        <pre><code>git clone https://github.com/jacky6658/aijob-seo-audit.git
+ln -s "$PWD/aijob-seo-audit" ~/.claude/skills/aijob-seo-audit</code></pre>
+      </li>
+      <li>
+        在你的網站專案裡跟 Claude 說「幫我的網站做 SEO/AEO/GEO 健檢」，它就會自動照著流程走
+      </li>
+    </ol>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://github.com/jacky6658/aijob-seo-audit" target="_blank" rel="noopener">
+        ⭐ 在 GitHub 上給星星
+      </a>
+      <a class="btn btn-secondary" href="https://github.com/jacky6658/aijob-seo-audit" target="_blank" rel="noopener">
+        看原始碼 →
+      </a>
+    </div>
+
+    <div class="footer">
+      免費開源，MIT License，自由使用、修改、散布。<br>
+      由 <a href="https://aijob.com.tw" target="_blank" rel="noopener">AIJOB</a> 打造——如果你想要有人直接幫你把整個網站/自動化/AI 系統做出來，而不是自己動手，
+      這正是我們在做的事，<a href="https://lin.ee/ZTgJbYG" target="_blank" rel="noopener">免費技術診斷</a>。
+    </div>
+  </div>
+</body>
+</html>
