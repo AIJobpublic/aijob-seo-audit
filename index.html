@@ -7,95 +7,163 @@
 <meta name="description" content="免費開源的 Claude Code Skill，讓你的 AI 幫你的網站做完整的 SEO/AEO/GEO 健檢與修復。">
 <style>
   :root {
-    --bg: #0a0e1a;
-    --bg-card: #12172a;
-    --border: #232a42;
-    --text: #e8ecf5;
-    --text-dim: #8b93ab;
-    --accent: #5eead4;
-    --accent-dim: #134e4a;
+    --bg: #fafaf9;
+    --bg-card: #ffffff;
+    --border: #e8e6f0;
+    --text: #1a1523;
+    --text-dim: #6b6478;
+    --violet: #7c3aed;
+    --violet-light: #ede9fe;
+    --cyan: #06b6d4;
+    --pink: #ec4899;
+    --grad: linear-gradient(120deg, #7c3aed, #6366f1 45%, #06b6d4);
   }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body {
     margin: 0;
     background: var(--bg);
     color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
     line-height: 1.7;
+    overflow-x: hidden;
+    position: relative;
   }
-  .wrap { max-width: 720px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+
+  /* ambient background blobs */
+  .blob {
+    position: fixed; border-radius: 50%; filter: blur(80px); z-index: -1;
+    opacity: .35; pointer-events: none;
+  }
+  .blob-1 { width: 480px; height: 480px; background: #a78bfa; top: -180px; left: -140px; animation: float1 16s ease-in-out infinite; }
+  .blob-2 { width: 420px; height: 420px; background: #67e8f9; top: 10%; right: -160px; animation: float2 20s ease-in-out infinite; }
+  .blob-3 { width: 380px; height: 380px; background: #f9a8d4; bottom: -160px; left: 20%; animation: float3 18s ease-in-out infinite; }
+  @keyframes float1 { 0%,100% { transform: translate(0,0) } 50% { transform: translate(60px,50px) } }
+  @keyframes float2 { 0%,100% { transform: translate(0,0) } 50% { transform: translate(-50px,60px) } }
+  @keyframes float3 { 0%,100% { transform: translate(0,0) } 50% { transform: translate(40px,-40px) } }
+
+  .wrap { max-width: 760px; margin: 0 auto; padding: 5rem 1.5rem 6rem; position: relative; }
+
   .eyebrow {
     display: inline-flex; align-items: center; gap: .5rem;
-    font-size: .78rem; font-weight: 600; letter-spacing: .04em;
-    color: var(--accent); background: var(--accent-dim);
-    padding: .35rem .9rem; border-radius: 100px; margin-bottom: 1.5rem;
+    font-size: .78rem; font-weight: 700; letter-spacing: .04em;
+    color: var(--violet); background: var(--violet-light);
+    padding: .4rem 1rem; border-radius: 100px; margin-bottom: 1.8rem;
+    box-shadow: 0 1px 0 rgba(124,58,237,.06);
   }
+  .eyebrow .dot {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--violet);
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1) } 50% { opacity: .4; transform: scale(1.4) } }
+
   h1 {
-    font-size: clamp(1.9rem, 5vw, 2.6rem);
-    line-height: 1.25; letter-spacing: -.02em; margin: 0 0 1rem;
-    font-weight: 700;
+    font-size: clamp(2.1rem, 6vw, 3.1rem);
+    line-height: 1.18; letter-spacing: -.025em; margin: 0 0 1.1rem;
+    font-weight: 800;
   }
-  .lede { font-size: 1.08rem; color: var(--text-dim); margin: 0 0 2.5rem; max-width: 56ch; }
-  .lede strong { color: var(--text); }
+  h1 .grad-text {
+    background: var(--grad); background-size: 200% auto;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: sheen 6s linear infinite;
+  }
+  @keyframes sheen { to { background-position: 200% center; } }
+
+  .lede { font-size: 1.12rem; color: var(--text-dim); margin: 0 0 2.8rem; max-width: 58ch; }
+  .lede strong { color: var(--text); font-weight: 700; }
 
   .proof {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-    gap: .8rem; margin: 0 0 3rem;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 1rem; margin: 0 0 3.5rem;
   }
   .proof-item {
     background: var(--bg-card); border: 1px solid var(--border);
-    border-radius: 12px; padding: 1.1rem 1rem; text-align: center;
+    border-radius: 16px; padding: 1.3rem 1rem; text-align: center;
+    box-shadow: 0 4px 18px -8px rgba(124,58,237,.14);
+    transition: transform .25s ease, box-shadow .25s ease;
   }
-  .proof-num { font-size: 1.5rem; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
-  .proof-label { font-size: .74rem; color: var(--text-dim); margin-top: .25rem; }
+  .proof-item:hover { transform: translateY(-4px); box-shadow: 0 12px 28px -10px rgba(124,58,237,.25); }
+  .proof-num {
+    font-size: 1.7rem; font-weight: 800; font-variant-numeric: tabular-nums;
+    background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .proof-label { font-size: .76rem; color: var(--text-dim); margin-top: .3rem; font-weight: 500; }
 
-  h2 { font-size: 1.15rem; margin: 2.8rem 0 1rem; font-weight: 700; }
-  ul.checks { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: .6rem; }
-  ul.checks li {
-    background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px;
-    padding: .85rem 1rem; font-size: .92rem; display: flex; gap: .6rem; align-items: baseline;
+  h2 {
+    font-size: 1.25rem; margin: 3.2rem 0 1.2rem; font-weight: 800;
+    display: flex; align-items: center; gap: .6rem;
   }
-  ul.checks li::before { content: "✓"; color: var(--accent); font-weight: 700; flex-shrink: 0; }
+  h2::before {
+    content: ""; width: 4px; height: 1.3rem; border-radius: 2px;
+    background: var(--grad); display: inline-block;
+  }
+
+  ul.checks { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: .7rem; }
+  ul.checks li {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 1rem 1.1rem; font-size: .94rem; display: flex; gap: .7rem; align-items: flex-start;
+    transition: border-color .2s ease, transform .2s ease;
+  }
+  ul.checks li:hover { border-color: #c4b5fd; transform: translateX(3px); }
+  ul.checks li .icon {
+    flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%;
+    background: var(--grad); color: #fff; font-size: .68rem; font-weight: 800;
+    display: flex; align-items: center; justify-content: center; margin-top: .1rem;
+  }
 
   .steps { counter-reset: step; padding: 0; margin: 0; list-style: none; }
   .steps li {
-    counter-increment: step; position: relative; padding: 0 0 1.5rem 2.6rem; font-size: .95rem;
+    counter-increment: step; position: relative; padding: 0 0 1.7rem 3rem; font-size: .96rem;
   }
   .steps li::before {
-    content: counter(step); position: absolute; left: 0; top: -.1rem;
-    width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--accent-dim);
-    color: var(--accent); font-weight: 700; font-size: .85rem;
+    content: counter(step); position: absolute; left: 0; top: -.15rem;
+    width: 2rem; height: 2rem; border-radius: 50%; background: var(--grad);
+    color: #fff; font-weight: 800; font-size: .88rem;
     display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 12px -4px rgba(124,58,237,.5);
   }
   pre {
-    background: #060810; border: 1px solid var(--border); border-radius: 10px;
-    padding: 1rem 1.1rem; overflow-x: auto; font-size: .84rem;
-    color: #a8f0e0; margin: .6rem 0 0;
+    background: #17122a; border: 1px solid #2c2447; border-radius: 12px;
+    padding: 1.1rem 1.2rem; overflow-x: auto; font-size: .84rem;
+    color: #b9f8e6; margin: .7rem 0 0;
+    box-shadow: 0 8px 24px -10px rgba(124,58,237,.35);
   }
   code { font-family: "SF Mono", Menlo, Consolas, monospace; }
 
-  .cta-row { display: flex; gap: .8rem; flex-wrap: wrap; margin: 2.5rem 0; }
+  .cta-row { display: flex; gap: .9rem; flex-wrap: wrap; margin: 2.8rem 0; }
   .btn {
     display: inline-flex; align-items: center; gap: .5rem;
-    padding: .8rem 1.5rem; border-radius: 10px; font-weight: 600; font-size: .95rem;
-    text-decoration: none; transition: transform .15s;
+    padding: .85rem 1.6rem; border-radius: 12px; font-weight: 700; font-size: .96rem;
+    text-decoration: none; transition: transform .2s ease, box-shadow .2s ease;
+    position: relative; overflow: hidden;
   }
-  .btn:hover { transform: translateY(-1px); }
-  .btn-primary { background: var(--accent); color: #06231f; }
-  .btn-secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary {
+    background: var(--grad); background-size: 200% auto; color: #fff;
+    box-shadow: 0 10px 26px -8px rgba(124,58,237,.55);
+  }
+  .btn-primary:hover { background-position: 100% center; box-shadow: 0 14px 32px -8px rgba(124,58,237,.65); }
+  .btn-secondary {
+    background: var(--bg-card); color: var(--text); border: 1.5px solid var(--border);
+  }
+  .btn-secondary:hover { border-color: var(--violet); color: var(--violet); }
 
   .footer {
-    margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--border);
-    font-size: .85rem; color: var(--text-dim);
+    margin-top: 4.5rem; padding-top: 2.2rem; border-top: 1px solid var(--border);
+    font-size: .87rem; color: var(--text-dim);
   }
-  .footer a { color: var(--accent); text-decoration: none; }
+  .footer a { color: var(--violet); text-decoration: none; font-weight: 600; }
   .footer a:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
   <div class="wrap">
-    <span class="eyebrow">免費 · 開源 · MIT License</span>
-    <h1>送給你的 AI 的 SEO 健檢技能</h1>
+    <span class="eyebrow"><span class="dot"></span> 免費 · 開源 · MIT License</span>
+    <h1 >送給你的 AI 的<br><span class="grad-text">SEO 健檢技能</span></h1>
     <p class="lede">
       一個 <strong>Claude Code Skill</strong>，讓你的 AI 幫你的網站做完整的白帽 SEO / AEO / GEO
       健檢與修復——不是網路上抄來的檢查表，是在一個真實上線的網站上實測過、修過真錯誤之後蒸餾出來的方法論。
@@ -108,20 +176,20 @@
       <div class="proof-item"><div class="proof-num">MIT</div><div class="proof-label">完全開源免費</div></div>
     </div>
 
-    <h2>它會幫你檢查什麼</h2>
+    <h2 >它會幫你檢查什麼</h2>
     <ul class="checks">
-      <li>技術基礎：robots.txt、llms.txt、安全性標頭、壞連結、內容陳舊檢查</li>
-      <li>結構化資料：抓出過期或誤用的 schema（例如很多人還在用、但 2023 年就被 Google 限制的 FAQPage）</li>
-      <li>內部連結健檢：全站掃描找出沒有其他頁面連過去的「孤兒頁」，自動生成修復建議</li>
-      <li>Sitemap 缺漏：找出建好但忘記登記的頁面</li>
-      <li>AEO/GEO 就緒度：讓內容更容易被 Google 精選摘要、ChatGPT、Perplexity 引用</li>
-      <li>網站速度：不只跑分數，還會告訴你這個分數現在到底有沒有影響你的 Google 排名</li>
+      <li><span class="icon">✓</span>技術基礎：robots.txt、llms.txt、安全性標頭、壞連結、內容陳舊檢查</li>
+      <li><span class="icon">✓</span>結構化資料：抓出過期或誤用的 schema（例如很多人還在用、但 2023 年就被 Google 限制的 FAQPage）</li>
+      <li><span class="icon">✓</span>內部連結健檢：全站掃描找出沒有其他頁面連過去的「孤兒頁」，自動生成修復建議</li>
+      <li><span class="icon">✓</span>Sitemap 缺漏：找出建好但忘記登記的頁面</li>
+      <li><span class="icon">✓</span>AEO/GEO 就緒度：讓內容更容易被 Google 精選摘要、ChatGPT、Perplexity 引用</li>
+      <li><span class="icon">✓</span>網站速度：不只跑分數，還會告訴你這個分數現在到底有沒有影響你的 Google 排名</li>
     </ul>
 
-    <h2>怎麼用</h2>
+    <h2 >怎麼用</h2>
     <ol class="steps">
       <li>
-        先確定你有裝 <a href="https://claude.com/claude-code" style="color:var(--accent)">Claude Code</a>
+        先確定你有裝 <a href="https://claude.com/claude-code" style="color:var(--violet); font-weight:700;">Claude Code</a>
       </li>
       <li>
         把這個技能包裝進去：
