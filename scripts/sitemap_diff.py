@@ -6,6 +6,17 @@ discover them (found 28 missing pages this way on gulicalc.com; they were
 all "vs-comparison" and "weekly-report" pages added after the sitemap
 generator script was last touched).
 
+IMPORTANT — checked the hard way: a file missing from sitemap.xml is not
+automatically a bug. On a second pass on the same site, 26 of those 28
+"missing" pages turned out to carry a deliberate <meta name="robots"
+content="noindex"> tag from an earlier, intentional AdSense content-quality
+cleanup — adding them back to the sitemap directly contradicted that
+noindex directive (sitemap says "please index," the page itself says
+"please don't") and tripped a real "Blocked" warning in third-party site
+health tooling. This script now checks for noindex/none robots meta before
+ever flagging a page as missing — always verify a gap is really a mistake
+before "fixing" it; some absences are load-bearing decisions.
+
 Usage:
     python3 sitemap_diff.py <content_dir> <sitemap.xml> --base-url https://example.com/articles
     python3 sitemap_diff.py <content_dir> <sitemap.xml> --base-url https://example.com/articles --fix --priority 0.8
@@ -24,6 +35,14 @@ DRAFT_DIR_MARKERS = ("draft", "staging", "wip", "archive")
 def is_in_draft_dir(path, content_dir):
     rel_parts = os.path.relpath(path, content_dir).split(os.sep)[:-1]
     return any(marker in part.lower() for part in rel_parts for marker in DRAFT_DIR_MARKERS)
+
+
+NOINDEX_RE = re.compile(r'<meta\s+name=["\']robots["\']\s+content=["\'][^"\']*noindex[^"\']*["\']', re.I)
+
+
+def is_noindexed(path):
+    html = open(path, encoding="utf-8").read()
+    return bool(NOINDEX_RE.search(html))
 
 
 def extract_date_from_html(path, fallback):
@@ -59,10 +78,41 @@ def main():
         print(f"(Skipping {len(all_files) - len(files)} file(s) in draft/staging directories)")
     local_slugs = {os.path.basename(f)[: -len(args.ext)]: f for f in files}
 
-    missing = sorted(set(local_slugs) - sitemap_slugs)
+    candidates = sorted(set(local_slugs) - sitemap_slugs)
+    noindexed = [slug for slug in candidates if is_noindexed(local_slugs[slug])]
+    missing = [slug for slug in candidates if slug not in noindexed]
+
     print(f"Local pages: {len(local_slugs)}  |  In sitemap: {len(sitemap_slugs)}  |  Missing: {len(missing)}")
     for slug in missing:
         print(f"  - {slug}")
+    if noindexed:
+        print(f"\nSkipped {len(noindexed)} page(s) absent from sitemap but marked noindex — "
+              f"correctly excluded, not a gap:")
+        for slug in noindexed:
+            print(f"  - {slug}")
+
+    # The other direction: pages IN the sitemap that are themselves noindexed.
+    # This is a direct contradiction (sitemap says index, page says don't) and
+    # is flagged by real crawler tools (e.g. Ahrefs "Blocked") as a health issue.
+    contradictions = sorted(
+        slug for slug, path in local_slugs.items()
+        if slug in sitemap_slugs and is_noindexed(path)
+    )
+    if contradictions:
+        print(f"\n⚠️  {len(contradictions)} page(s) are BOTH in sitemap.xml AND noindexed — "
+              f"contradictory signal, should be removed from the sitemap:")
+        for slug in contradictions:
+            print(f"  - {slug}")
+        if args.fix:
+            removed = 0
+            for url in list(root.findall("s:url", ns)):
+                loc = url.find("s:loc", ns).text
+                slug = loc.rstrip("/").split("/")[-1]
+                if slug in contradictions:
+                    root.remove(url)
+                    removed += 1
+            tree.write(args.sitemap, encoding="UTF-8", xml_declaration=True)
+            print(f"\nRemoved {removed} noindexed page(s) from {args.sitemap}.")
 
     if not missing:
         return
