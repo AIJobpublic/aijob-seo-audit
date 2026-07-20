@@ -1,6 +1,6 @@
-# aijob-seo-audit：免費開源 SEO／AEO／GEO 網站健檢 Claude Code Skill
+# aijob-seo-audit：免費開源 AI 網站 SEO／AEO／GEO 健檢工具
 
-**你的網站是不是也有 Google 排不上去、卻不知道問題在哪的狀況？** 這是一個免費、開源的 [Claude Code](https://claude.com/claude-code) Skill，讓你的 AI 直接對任何網站跑一輪完整的白帽 SEO（搜尋引擎優化）／AEO（答案引擎優化）／GEO（生成式引擎優化）健檢——不是丟一份看不懂的分數報告給你，而是抓出真正的問題、告訴你為什麼重要、並且能自動生成修復建議。
+**你的網站是不是也有 Google 排不上去、卻不知道問題在哪的狀況？** 這是一個免費、開源的白帽 SEO（搜尋引擎優化）／AEO（答案引擎優化）／GEO（生成式引擎優化）健檢工具，讓你的 AI 直接對任何網站跑一輪完整檢查——不是丟一份看不懂的分數報告給你，而是抓出真正的問題、告訴你為什麼重要、並且能自動生成修復建議。原生支援 [Claude Code](https://claude.com/claude-code) 自動觸發，底層腳本也能搭配 Codex、Cursor、Gemini CLI 等任何 AI 工具，或完全手動使用（見下方安裝說明）。
 
 > MIT 授權 · Python 3.8+ · 由 [AIJOB](https://aijob.com.tw) 開發並在真實上線網站驗證
 
@@ -32,14 +32,31 @@
 
 ## 怎麼安裝
 
-需要先裝好 [Claude Code](https://claude.com/claude-code)。
+底層的 5 支 Python 腳本跟任何 AI 工具都無關，**不是 Claude Code 專屬**——命令列直接跑就能用。差別只在於「自動觸發」這個體驗目前只有 Claude Code 支援，其他工具要手動跑腳本、自己餵結果給 AI 判讀。
+
+### 方式一：Claude Code（自動觸發）
 
 ```bash
 git clone https://github.com/jacky6658/aijob-seo-audit.git
 ln -s "$PWD/aijob-seo-audit" ~/.claude/skills/aijob-seo-audit
 ```
 
-裝好之後，在你的專案裡跟 Claude 說「幫我的網站做 SEO/AEO/GEO 健檢」（或「為什麼我的網站排名不好」「幫我檢查網站有沒有準備好被 AI 引用」這類問法也會觸發）就會自動開始。
+裝好之後，在你的專案裡跟 Claude 說「幫我的網站做 SEO/AEO/GEO 健檢」（或「為什麼我的網站排名不好」「幫我檢查網站有沒有準備好被 AI 引用」這類問法也會觸發）就會自動開始，並自動判讀結果。
+
+### 方式二：Codex、Cursor、Gemini CLI 或其他 AI 工具
+
+```bash
+git clone https://github.com/jacky6658/aijob-seo-audit.git
+cd aijob-seo-audit
+pip install beautifulsoup4 requests
+python scripts/link_graph_audit.py --help   # 五支腳本都可以這樣單獨執行，用法見各腳本檔頭說明
+```
+
+跑完腳本後，把輸出結果貼給你慣用的 AI 工具（或直接把 `SKILL.md` 整份內容貼給它當背景說明），請它幫你判讀報告、生成修復建議即可——`SKILL.md` 本身就是寫給 AI 讀的判讀邏輯，不限定哪個工具才能理解。
+
+### 方式三：完全手動，不用 AI
+
+五支腳本本身就是獨立可執行的 Python 程式，直接看輸出結果自己判斷也可以，不強制要有 AI 輔助。
 
 ## 需要的環境
 
