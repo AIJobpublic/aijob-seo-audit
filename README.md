@@ -1,8 +1,23 @@
 # aijob-seo-audit：免費開源 AI 網站 SEO／AEO／GEO 健檢工具
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-blue.svg)](https://www.python.org/)
+[![Claude Code Skill](https://img.shields.io/badge/Claude%20Code-Skill-8A2BE2)](https://claude.com/claude-code)
+[![GitHub stars](https://img.shields.io/github/stars/jacky6658/aijob-seo-audit?style=social)](https://github.com/jacky6658/aijob-seo-audit/stargazers)
+
 **你的網站是不是也有 Google 排不上去、卻不知道問題在哪的狀況？** 這是一個免費、開源的白帽 SEO（搜尋引擎優化）／AEO（答案引擎優化）／GEO（生成式引擎優化）健檢工具，讓你的 AI 直接對任何網站跑一輪完整檢查——不是丟一份看不懂的分數報告給你，而是抓出真正的問題、告訴你為什麼重要、並且能自動生成修復建議。原生支援 [Claude Code](https://claude.com/claude-code) 自動觸發，底層腳本也能搭配 Codex、Cursor、Gemini CLI 等任何 AI 工具，或完全手動使用（見下方安裝說明）。
 
-> MIT 授權 · Python 3.8+ · 由 [AIJOB](https://aijob.com.tw) 開發並在真實上線網站驗證
+> 由 [AIJOB](https://aijob.com.tw) 開發並在真實上線網站驗證
+
+## 目錄
+
+- [為什麼不是又一份網路抄來的 SEO 檢查表](#為什麼不是又一份網路抄來的-seo-檢查表)
+- [這是給誰用的](#這是給誰用的)
+- [這套 Skill 幫你做什麼](#這套-skill-幫你做什麼)
+- [怎麼安裝](#怎麼安裝)
+- [需要的環境](#需要的環境)
+- [常見問題](#常見問題)
+- [授權](#授權)
 
 ## 為什麼不是又一份網路抄來的 SEO 檢查表
 
