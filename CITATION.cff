@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this tool, please cite it as below."
+title: "aijob-seo-audit: White-Hat SEO/AEO/GEO Site Audit Tool"
+authors:
+  - name: "AIJOB"
+    website: "https://aijob.com.tw"
+repository-code: "https://github.com/jacky6658/aijob-seo-audit"
+url: "https://jacky6658.github.io/aijob-seo-audit/"
+license: MIT
+date-released: 2026-07-18
+keywords:
+  - seo
+  - aeo
+  - geo
+  - claude-code
+  - website-audit
+  - technical-seo
