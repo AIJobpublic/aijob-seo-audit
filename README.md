@@ -3,7 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-blue.svg)](https://www.python.org/)
 [![Claude Code Skill](https://img.shields.io/badge/Claude%20Code-Skill-8A2BE2)](https://claude.com/claude-code)
-[![GitHub stars](https://img.shields.io/github/stars/jacky6658/aijob-seo-audit?style=social)](https://github.com/jacky6658/aijob-seo-audit/stargazers)
+[![GitHub stars](https://img.shields.io/github/stars/aijob888/aijob-seo-audit?style=social)](https://github.com/aijob888/aijob-seo-audit/stargazers)
 
 **你的網站是不是也有 Google 排不上去、卻不知道問題在哪的狀況？** 這是一個免費、開源的白帽 SEO（搜尋引擎優化）／AEO（答案引擎優化）／GEO（生成式引擎優化）健檢工具，讓你的 AI 直接對任何網站跑一輪完整檢查——不是丟一份看不懂的分數報告給你，而是抓出真正的問題、告訴你為什麼重要、並且能自動生成修復建議。原生支援 [Claude Code](https://claude.com/claude-code) 自動觸發，底層腳本也能搭配 Codex、Cursor、Gemini CLI 等任何 AI 工具，或完全手動使用（見下方安裝說明）。
 
@@ -52,7 +52,7 @@
 ### 方式一：Claude Code（自動觸發）
 
 ```bash
-git clone https://github.com/jacky6658/aijob-seo-audit.git
+git clone https://github.com/aijob888/aijob-seo-audit.git
 ln -s "$PWD/aijob-seo-audit" ~/.claude/skills/aijob-seo-audit
 ```
 
@@ -61,7 +61,7 @@ ln -s "$PWD/aijob-seo-audit" ~/.claude/skills/aijob-seo-audit
 ### 方式二：Codex、Cursor、Gemini CLI 或其他 AI 工具
 
 ```bash
-git clone https://github.com/jacky6658/aijob-seo-audit.git
+git clone https://github.com/aijob888/aijob-seo-audit.git
 cd aijob-seo-audit
 pip install beautifulsoup4 requests
 python scripts/link_graph_audit.py --help   # 五支腳本都可以這樣單獨執行，用法見各腳本檔頭說明
