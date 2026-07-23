@@ -132,6 +132,13 @@ python3 scripts/sitemap_diff.py <content_dir> <path/to/sitemap.xml> --base-url h
 Validate the resulting XML before considering this done (the script prints
 the exact validation command).
 
+**IndexNow check**: ask whether the site pings IndexNow (`api.indexnow.org`)
+on publish — a key file at `/<key>.txt` plus a POST with the sitemap URL
+list — instead of only waiting for passive crawl. Bing/Yandex consume it
+directly; Google's support is still limited, but it's free, low-effort, and
+speeds up discovery on the engines that do support it. If missing, this is
+a quick real fix, not just a report note.
+
 ### Phase 6 — Core Web Vitals (CrUX-first)
 
 **Do this phase last, and read it carefully — this is the part most likely
