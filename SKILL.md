@@ -146,6 +146,17 @@ to be done wrong.** A low Lighthouse lab score does not necessarily mean the
 site has a ranking problem. Google's actual Page Experience ranking signal
 uses CrUX (real Chrome user field data), not the lab score.
 
+Getting a `GOOGLE_PAGESPEED_API_KEY` means the user visits Google Cloud
+Console and clicks through a credential-creation screen — it's a GUI step,
+not a copy-pasteable command. If a browser automation tool is available in
+the current harness, navigate there and walk the user through it one
+screen at a time (enable the PageSpeed Insights API, create an API key,
+copy it) rather than just linking the docs and expecting the user to
+figure it out alone. Note some Google Cloud organizations block API-key
+creation by policy — if that happens, the user needs a personal (non-org)
+GCP project instead, which is worth surfacing explicitly rather than
+leaving the user stuck on a greyed-out button.
+
 ```bash
 export GOOGLE_PAGESPEED_API_KEY=...   # see script docstring for how to get one free
 python3 scripts/pagespeed_crux_check.py https://example.com https://example.com/key-page --runs 3
