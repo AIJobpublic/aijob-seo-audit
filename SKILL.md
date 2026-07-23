@@ -169,6 +169,18 @@ kinds of findings — **keep them separate in the report**:
   AI-engine citation than backlinks do, but there is no automated way to
   fabricate genuine brand presence. Flag this clearly as its own category.
 
+**Query Fan-Out**: Google's AI Overview splits one user query into several
+sub-queries and pulls sources per sub-query — this is why a page can rank
+#1 for the main keyword yet never get cited (it answers the general
+question but no specific sub-angle), while a lower-ranked page gets cited
+repeatedly (it nails one sub-angle directly). When auditing a page for
+GEO readiness, don't just check "is there a direct answer" — check whether
+the page also covers the obvious sub-questions around the main topic as
+their own citable passages (own paragraph or sub-heading each), not buried
+inside a general paragraph. Flag pages that only answer the headline
+question as a Query Fan-Out gap, distinct from the passage-citability
+check above.
+
 ### Phase 8 — Report
 
 Produce a findings report with Critical / Warning / Pass / Environment-limitation
