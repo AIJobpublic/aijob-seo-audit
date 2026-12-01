@@ -1,0 +1,46 @@
+# 技能包更新時，自動在 AIJOB Discord「技能包下載」頻道對應的貼文底下貼更新說明。
+# 白話說明寫在 .github/dc-update.md（每次更新時改寫它）；沒改的話貼一則通用提醒。
+name: Discord update notice
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['.github/workflows/**']
+  workflow_dispatch:
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    env:
+      WEBHOOK: ${{ secrets.DISCORD_SKILLS_WEBHOOK }}
+      THREAD_ID: "1577144682566389840"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Post to Discord
+        if: env.WEBHOOK != ''
+        run: |
+          DATE=$(TZ=Asia/Taipei date +%-m/%-d)
+          REPO="${GITHUB_REPOSITORY}"
+          ZIP="https://github.com/${REPO}/archive/refs/heads/main.zip"
+          BEFORE="${{ github.event.before }}"
+          if [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ] \
+             && git diff --name-only "$BEFORE" HEAD | grep -qx '.github/dc-update.md'; then
+            BODY="$(cat .github/dc-update.md)"
+          else
+            BODY="📣 ${DATE} 更新
+          技能包內容有更新，已下載過的，重新下載 ZIP 覆蓋就好。"
+          fi
+          BODY="${BODY}
+
+          📦 最新版 ZIP：<${ZIP}>"
+          BODY="$(printf '%s' "$BODY" | sed 's/^          //' | head -c 1900)"
+          if [ -n "$THREAD_ID" ]; then
+            URL="${WEBHOOK}?thread_id=${THREAD_ID}&wait=true"
+            JSON=$(jq -n --arg c "$BODY" '{content:$c, username:"AIJOB 技能包更新", allowed_mentions:{parse:[]}}')
+          else
+            URL="${WEBHOOK}?wait=true"
+            JSON=$(jq -n --arg c "$BODY" --arg t "${GITHUB_REPOSITORY#*/}" '{content:$c, thread_name:$t, username:"AIJOB 技能包更新", allowed_mentions:{parse:[]}}')
+          fi
+          code=$(curl -s -o /tmp/resp.json -w '%{http_code}' -H 'Content-Type: application/json' -d "$JSON" "$URL")
+          echo "Discord HTTP $code"
+          [ "$code" = "200" ] || { cat /tmp/resp.json; exit 1; }
