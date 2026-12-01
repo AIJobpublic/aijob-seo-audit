@@ -3,7 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-blue.svg)](https://www.python.org/)
 [![Claude Code Skill](https://img.shields.io/badge/Claude%20Code-Skill-8A2BE2)](https://claude.com/claude-code)
-[![GitHub stars](https://img.shields.io/github/stars/aijob888/aijob-seo-audit?style=social)](https://github.com/aijob888/aijob-seo-audit/stargazers)
+[![GitHub stars](https://img.shields.io/github/stars/AIJobpublic/aijob-seo-audit?style=social)](https://github.com/AIJobpublic/aijob-seo-audit/stargazers)
 
 > [繁體中文版 README](README.md)
 
@@ -54,7 +54,7 @@ The five underlying Python scripts have nothing to do with any specific AI tool 
 ### Option 1: Claude Code (auto-triggers)
 
 ```bash
-git clone https://github.com/aijob888/aijob-seo-audit.git
+git clone https://github.com/AIJobpublic/aijob-seo-audit.git
 ln -s "$PWD/aijob-seo-audit" ~/.claude/skills/aijob-seo-audit
 ```
 
@@ -63,7 +63,7 @@ Once installed, telling Claude "audit my site's SEO/AEO/GEO" in your project (or
 ### Option 2: Codex, Cursor, Gemini CLI, or any other AI tool
 
 ```bash
-git clone https://github.com/aijob888/aijob-seo-audit.git
+git clone https://github.com/AIJobpublic/aijob-seo-audit.git
 cd aijob-seo-audit
 pip install beautifulsoup4 requests
 python scripts/link_graph_audit.py --help   # each of the five scripts can be run standalone; see each script's header for usage

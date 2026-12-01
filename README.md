@@ -3,7 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-blue.svg)](https://www.python.org/)
 [![Claude Code Skill](https://img.shields.io/badge/Claude%20Code-Skill-8A2BE2)](https://claude.com/claude-code)
-[![GitHub stars](https://img.shields.io/github/stars/aijob888/aijob-seo-audit?style=social)](https://github.com/aijob888/aijob-seo-audit/stargazers)
+[![GitHub stars](https://img.shields.io/github/stars/AIJobpublic/aijob-seo-audit?style=social)](https://github.com/AIJobpublic/aijob-seo-audit/stargazers)
 
 > [English README](README.en.md)
 
@@ -54,7 +54,7 @@
 ### 方式一：Claude Code（自動觸發）
 
 ```bash
-git clone https://github.com/aijob888/aijob-seo-audit.git
+git clone https://github.com/AIJobpublic/aijob-seo-audit.git
 ln -s "$PWD/aijob-seo-audit" ~/.claude/skills/aijob-seo-audit
 ```
 
@@ -63,7 +63,7 @@ ln -s "$PWD/aijob-seo-audit" ~/.claude/skills/aijob-seo-audit
 ### 方式二：Codex、Cursor、Gemini CLI 或其他 AI 工具
 
 ```bash
-git clone https://github.com/aijob888/aijob-seo-audit.git
+git clone https://github.com/AIJobpublic/aijob-seo-audit.git
 cd aijob-seo-audit
 pip install beautifulsoup4 requests
 python scripts/link_graph_audit.py --help   # 五支腳本都可以這樣單獨執行，用法見各腳本檔頭說明
