@@ -13,14 +13,14 @@ AEO（Answer Engine Optimization，答案引擎優化）跟 GEO（Generative Eng
 - 標題底下**緊接著**放 40-55 字的直接答案（不是先鋪陳三段才回答）
 - 清單型內容用 `<ol>`/`<ul>`，5-9 項，每項 ≤12 字
 - 比較型內容用 `<table>`，≤4 欄
-- 不要用 FAQPage schema 包裝 Q&A（見 `schema-pitfalls.md`）——用一般 HTML 就好，Google 讀得到，也不會被判定誤用
+- 不要再用 FAQPage schema 包裝 Q&A：FAQ 複合式結果自 2026-05-07 起已從 Google 搜尋下架（見 `schema-pitfalls.md`）——Q&A 用一般 HTML 寫在頁面上就好
 - 開頭避免「這是個好問題」「本文將介紹」這類贅字，Google 對 PAA 內容會扣分
 
 ## GEO：AI 引擎可發現性
 
 **技術面（可以直接檢查/修）**：
 - `robots.txt` 是否明確允許 GPTBot、ChatGPT-User、OAI-SearchBot、ClaudeBot、PerplexityBot、Google-Extended、Applebot-Extended
-- `/llms.txt` 是否存在，內容是否清楚列出網站定位、主要頁面、聯絡/權威資訊
+- `/llms.txt` 是否存在，內容是否清楚列出網站定位、主要頁面、聯絡/權威資訊。注意：Google Search Central 2026-06-15 的更新紀錄說明 **Google 搜尋不需要 llms.txt**（對 Google 搜尋的能見度或排名沒有正面、也沒有負面影響），為其他服務維護則沒問題（出處：<https://developers.google.com/search/updates>）——所以它是給其他 AI 服務的低成本加分項，不要在報告裡寫成「對 Google 排名有幫助」
 - passage-level citability：每個 H2 區塊盡量寫成 **100-200 字自成一體**的段落（不依賴前文的代名詞開頭，例如不要用「這個」「它」開頭），可以被單獨截取當引用還完整
 - SSR（伺服器端渲染）：AI crawler 不執行 JavaScript，如果內容是純前端渲染出來的，AI 引擎讀不到
 
@@ -38,3 +38,13 @@ AEO（Answer Engine Optimization，答案引擎優化）跟 GEO（Generative Eng
 - **Trustworthiness**：HTTPS、隱私權政策、聯絡方式、透明揭露（含業配/聯盟行銷揭露）
 
 稽核時分別評 Strong / Moderate / Weak / None，不要只給單一總分——客戶需要知道具體哪個面向弱，才知道該投資哪裡。
+
+## GEO 實測：測不到的平台要明講，不准默默跳過
+
+實際去問 AI 引擎、記錄它引用了哪些網域時（例如 Perplexity、ChatGPT、Gemini、Google AI Overview）：
+
+- 報告開頭的「方法與限制」要列出：**測了哪幾個平台、哪幾題；哪幾個平台沒測到、為什麼**（要登入、額度用完、介面改版打不進去、跑失敗）
+- 沒測到的平台**不准從報告裡消失**。只列有測到的平台，報告看起來就像全部測過了——這會讓讀者過度解讀結論
+- 改用替代指標（例如用一般搜尋結果前段代替 AI 引用）的題目，要跟實測的題目**分開列**、標明是代理指標
+- 需要登入的 AI 平台，由使用者本人操作後提供結果，不要用使用者的帳號自動登入去測
+- 每次複測用同一組題目，題目換了就沒有可比性；「沒被引用」也是有效結果，要照實記錄當基準線

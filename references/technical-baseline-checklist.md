@@ -17,7 +17,9 @@ curl -s https://example.com/robots.txt
 ```bash
 curl -s https://example.com/llms.txt
 ```
-不存在就是明確的加分項待辦——這是新興標準，成本低（一個 markdown 檔），對 GEO 有幫助。內容要包含：網站定位一句話描述、主要分類頁面連結、關鍵事實。
+不存在可以列為低成本的加分項（一個 markdown 檔），內容要包含：網站定位一句話描述、主要分類頁面連結、關鍵事實。
+
+**不要誇大它的效果**：Google Search Central 2026-06-15 的更新紀錄說明 Google 搜尋不需要 llms.txt（對 Google 搜尋的能見度或排名沒有正面、也沒有負面影響），為其他服務維護沒問題（出處：<https://developers.google.com/search/updates>）。報告裡把它歸在「給其他 AI 服務的加分項」，不要寫成影響 Google 排名的問題，也不要排成高優先級。
 
 ## 安全性標頭
 

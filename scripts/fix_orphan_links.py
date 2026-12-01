@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Fix orphan / weakly-linked pages by inserting "related reading" links from
-topically-similar sibling pages — the same approach that took gulicalc.com's
+topically-similar sibling pages — the same approach that took a real site's
 35 zero-inbound articles to zero, verified by re-running link_graph_audit.py.
 
 How clustering works (no site-specific config needed): pages are grouped by

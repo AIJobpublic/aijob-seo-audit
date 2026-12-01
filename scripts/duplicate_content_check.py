@@ -4,7 +4,7 @@ Char-shingling Jaccard similarity check for suspected near-duplicate pages —
 built for the common case of templated/programmatic content (e.g. one
 template stamped out for 15 different stock tickers, product SKUs, or
 city names). Bundled SEO tools that try to crawl-and-compare a whole site
-tend to be fragile (the one used on gulicalc.com silently returned 0 pages
+tend to be fragile (one used in a real audit silently returned 0 pages
 crawled); a direct, targeted pairwise check on 2-3 representative pairs is
 faster and more honest about what it actually verified.
 

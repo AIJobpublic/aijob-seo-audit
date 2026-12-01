@@ -5,7 +5,7 @@ this skill teaches: Google's Page Experience ranking signal uses CrUX (real
 Chrome user field data), NOT the Lighthouse lab score PageSpeed Insights
 shows you by default. A low lab score on a low-traffic site is often
 completely irrelevant to ranking, because the site has no CrUX data yet —
-verified on gulicalc.com, where a "67/100" lab score turned out to have zero
+verified on a real production site, where a "67/100" lab score turned out to have zero
 ranking impact because loadingExperience/originLoadingExperience were both
 empty. Chasing a synthetic lab number with no CrUX data is wasted client
 budget; this script checks that BEFORE reporting a performance problem.

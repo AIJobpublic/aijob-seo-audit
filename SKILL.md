@@ -5,9 +5,16 @@ description: >
   (Generative Engine Optimization) audit-and-fix pass on any website — schema
   cleanup, internal-link-graph orphan repair, sitemap gap detection, stale
   content-count checks, Core Web Vitals with correct CrUX-field-data
-  interpretation, and AEO/GEO readiness. Use this whenever the user asks to
+  interpretation, AEO/GEO readiness, an eight-ring bottleneck diagnosis
+  (find the first funnel step with no evidence of passing before fixing
+  anything), a check-current-state-first rule (GSC lag, recent redirects,
+  sitemap), keyword cannibalization detection via the GSC query x page
+  dimension, and experiment discipline with baselines and review dates.
+  Use this whenever the user asks to
   "audit my site's SEO", "check AEO/GEO", "improve search visibility",
-  "why isn't my site ranking", "prepare a site for AdSense review", or wants
+  "why isn't my site ranking", "traffic isn't growing", "should I change
+  this title", "are my pages competing with each other", "prepare a site
+  for AdSense review", or wants
   a systematic health-check before or after a redesign — even if they don't
   use the words SEO/AEO/GEO explicitly, e.g. "make sure my site is set up
   right for Google". Distinct from writing new SEO content — this is about
@@ -29,13 +36,21 @@ blog post.
 
 SEO advice goes stale fast, and most checklists don't get updated. This
 skill's core discipline is: **verify current reality before applying any
-rule**, and **measure before optimizing**. Two examples that would have
+rule**, and **measure before optimizing**. Three examples that would have
 produced a wrong report if taken on faith:
 
-- FAQPage schema was industry-standard advice for years; Google restricted
-  its rich results to government/healthcare sites in August 2023. A site
-  that "correctly" implements the old advice is now actively doing
-  something pointless.
+- FAQPage schema was industry-standard advice for years. Google first
+  restricted FAQ rich results to government/health sites in August 2023,
+  then — per Google Search Central's official documentation changelog
+  (https://developers.google.com/search/updates) — stopped showing the FAQ
+  rich result in Google Search entirely from 2026-05-07 and removed its
+  documentation on 2026-06-15. Today no site gets FAQ rich results; a site
+  that "correctly" implements the old advice is doing something pointless.
+- A diagnosis said two pages were competing and needed a 301 merge. The
+  GSC numbers were real — but `git log` showed the 301 had shipped ten days
+  earlier. The numbers weren't "still broken", they were "fixed and
+  converging". Acting on them would have added a duplicate redirect and
+  reset the experiment clock.
 - A single PageSpeed Insights run showed 64/100 on one page; three
   immediate reruns of the identical page showed 95/100. Reporting the first
   number as "the site's performance" would have been simply wrong.
@@ -56,6 +71,28 @@ on that phase.
 Ask (or infer from context) whether this is:
 - **A local site repo** (has file access) — most checks below can run directly on files
 - **A live site only** (no file access) — use `curl`/`WebFetch` for everything; skip the internal-link and content-count scripts (they need local files) and do a lighter manual spot-check instead
+
+### Phase 0.5 — Find the breakpoint, and check current state first
+
+Read `references/bottleneck-diagnosis.md` **before changing anything**.
+
+1. **Check current state before trusting any report.** GSC data typically
+   lags 2–3 days, and the common 28-day window is a period average (average
+   position is impression-weighted) — a "problem" in the report may already
+   be fixed and still converging. Run the three checks in the reference
+   (`curl` the redirect, `git log` recent changes, grep the sitemap for the
+   old URL) before recommending any fix.
+2. **Locate the first broken ring** of the eight-ring model: demand →
+   indexed → top 100 → top 10–20 → clicked → actually answered → action →
+   conversion. Only the first ring you can't show evidence for is worth
+   investing in; rings after it get no traffic yet, rings before it are
+   already passing.
+3. **Route** to the matching phase using the routing table in the
+   reference (e.g. ring 2 → Phases 1 & 5, ring 3 → Phases 3 & 4, ring 4 →
+   Phase 6, ring 6 → Phase 8; rings 7–8 are not SEO problems — say so).
+
+If the user explicitly asked for a full audit, still run all phases, but
+lead the report with the breakpoint and order findings by it.
 
 ### Phase 1 — Technical baseline
 
@@ -139,7 +176,34 @@ directly; Google's support is still limited, but it's free, low-effort, and
 speeds up discovery on the engines that do support it. If missing, this is
 a quick real fix, not just a report note.
 
-### Phase 6 — Core Web Vitals (CrUX-first)
+### Phase 6 — Keyword cannibalization (needs GSC access)
+
+Read `references/cannibalization.md`. Cannibalization — several of your own
+pages splitting impressions for one query — is **only visible in the
+query x page cross dimension**; GSC's default UI shows queries and pages as
+separate tables, so it's the most commonly missed diagnosis. Rule out
+cannibalization before recommending a title rewrite for a page that ranks
+well but gets few clicks — if pages are competing, a title change does
+nothing.
+
+```bash
+export GSC_KEY=/path/to/service-account.json   # user supplies their own; see script header
+python3 scripts/cannibalization_scan.py --site sc-domain:example.com --days 28 --brand "yourbrand"
+```
+
+Read the output with three rules: the top page holding **≥90% of the
+query's impressions counts as converged** (leave it alone — often a merge
+in progress); **brand/navigational queries are false positives**; and
+competition where the best position is **beyond 30 is a content-depth
+problem, not cannibalization** — skip it for now. If a merge is warranted,
+follow the merge checklist in the reference (permanent redirect, fix
+internal links, clean the sitemap, get the site owner's sign-off).
+
+No GSC service account? Fall back to the manual GSC UI check described in
+the reference, and state in the report that only spot-checked queries were
+covered.
+
+### Phase 7 — Core Web Vitals (CrUX-first)
 
 **Do this phase last, and read it carefully — this is the part most likely
 to be done wrong.** A low Lighthouse lab score does not necessarily mean the
@@ -167,7 +231,7 @@ doesn't, the lab score is a diagnostic-only number — still worth quick free
 fixes, but do not recommend spending budget chasing it further. Report this
 distinction explicitly; it directly affects how you prioritize the finding.
 
-### Phase 7 — AEO / GEO readiness
+### Phase 8 — AEO / GEO readiness
 
 Read `references/aeo-geo-checklist.md`. This phase has two very different
 kinds of findings — **keep them separate in the report**:
@@ -192,10 +256,32 @@ inside a general paragraph. Flag pages that only answer the headline
 question as a Query Fan-Out gap, distinct from the passage-citability
 check above.
 
-### Phase 8 — Report
+**If you actually test AI engines for citations**, the report must state
+which platforms were tested and **which were not, and why** (login wall,
+quota exhausted, UI change, run failure). Never silently drop an untested
+platform — a report listing only the platforms that worked reads as if
+everything was tested. Keep proxy measurements (e.g. ordinary search
+results standing in for AI citations) in a separate list from real tests.
+Details at the end of `references/aeo-geo-checklist.md`.
+
+### Phase 9 — Report, baseline, and review date
 
 Produce a findings report with Critical / Warning / Pass / Environment-limitation
-sections, each finding with evidence + fix + verification.
+sections, each finding with evidence + fix + verification. Lead with the
+breakpoint from Phase 0.5.
+
+For every fix that is meant to move search numbers, follow
+`references/experiment-discipline.md`:
+- **One variable per round** — no "while we're at it" changes; they
+  contaminate the result.
+- **Record the baseline** (impressions, clicks, CTR, average position,
+  which pages get impressions, with the date window) before shipping.
+- **Set a review date**: zero impressions → 4 weeks; already has
+  impressions → 8 weeks; page merge → 2 weeks for convergence, 4 weeks
+  for ranking.
+- **Write "what a miss means" up front** — each possible outcome and its
+  next step — so a failure can't be rationalized as a success afterwards.
+- A single week's clicks (often 0 or 1) is noise, not signal.
 
 ## Honesty about tool limitations
 

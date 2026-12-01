@@ -2,7 +2,7 @@
 """
 Diff a content directory against sitemap.xml to find pages that were built
 but never added to the sitemap — a silent gap that means Google may never
-discover them (found 28 missing pages this way on gulicalc.com; they were
+discover them (found 28 missing pages this way on a real production site; they were
 all "vs-comparison" and "weekly-report" pages added after the sitemap
 generator script was last touched).
 
